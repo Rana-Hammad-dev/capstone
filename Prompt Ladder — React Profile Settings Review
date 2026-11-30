@@ -1,0 +1,134 @@
+# Prompt Ladder — React Profile Settings Review
+
+## Experiment goal
+
+Test how adding one prompt-engineering layer at a time changes an AI review of the same React component.
+
+**Task:** Review `ProfileSettings.jsx` for bugs and user-facing problems.
+
+---
+
+## Baseline — Weak prompt
+
+**Prompt:**
+> Review my React component.
+
+**Output excerpt:**
+> The component is a solid controlled form. Accessibility is in good shape. Issues worth fixing include the bio counter mismatch, unguarded localStorage saving, and unused error status.
+
+**Notes**
+- **Changed:** No additional instructions or context.
+- **Improved:** The AI identified several useful code issues.
+- **Still failed:** It did not have a clear review goal or structured output.
+- **Try next:** Clarify the goal.
+
+## Version 1 — Clearer goal
+
+**Prompt:**
+> Review my React component and identify bugs that could cause incorrect behavior for users.
+
+**Output excerpt:**
+> Field errors clear while the value is still invalid. Users can reasonably think the problem is fixed when it is not.
+
+**Notes**
+- **Changed:** Added a clear goal: identify user-impacting bugs.
+- **Improved:** The review focused more directly on incorrect user experiences.
+- **Still failed:** Some findings overlapped with the baseline.
+- **Try next:** Define the intended audience.
+
+## Version 2 — Defined audience
+
+**Prompt:**
+> Review my React component and identify bugs that could cause incorrect behavior for users. Write your review for a junior frontend developer who is learning to identify and understand UI bugs.
+
+**Output excerpt:**
+> Validation errors disappear prematurely. A field error is deleted on every keystroke, even if the updated value remains invalid.
+
+**Notes**
+- **Changed:** Added a junior frontend developer as the audience.
+- **Improved:** Explanations included clearer examples.
+- **Still failed:** It did not significantly discover more bugs than Version 1.
+- **Try next:** Explain the real feature context.
+
+## Version 3 — Real context
+
+**Prompt:**
+> Review my React component and identify bugs that could cause incorrect behavior for users. Write your review for a junior frontend developer who is learning to identify and understand UI bugs. Context: This is a Profile Settings form in a React application. Users can edit their display name, email, and bio, save changes to localStorage, or discard unsaved changes.
+
+**Output excerpt:**
+> Saving errors are not handled. localStorage.setItem() can throw, leaving the user without save feedback.
+
+**Notes**
+- **Changed:** Explained what the component does and how users interact with it.
+- **Improved:** Findings were connected to saving and discarding user changes.
+- **Still failed:** Most findings were similar to earlier versions.
+- **Try next:** Specify a consistent output format.
+
+## Version 4 — Specified output format
+
+**Prompt:** Same as Version 3, with this additional instruction:
+
+> Output format: For each finding, provide a title, the relevant code behavior, the user impact, and the severity level.
+
+**Output excerpt:**
+> Saving errors are not handled.  
+> Code behavior: localStorage.setItem() is not inside a try/catch.  
+> User impact: A storage failure can prevent saving without showing a useful message.  
+> Severity: High.
+
+**Notes**
+- **Changed:** Added a structured format for every finding.
+- **Improved:** Results became easier to scan, understand, and prioritize.
+- **Still failed:** Severity levels were subjective.
+- **Try next:** Add quality criteria.
+
+## Version 5 — Quality criteria
+
+**Prompt:** Same as Version 4, with this additional instruction:
+
+> Quality criteria: Only report issues supported by the actual code. Prioritize issues by their real user impact. Avoid speculative findings and explain why each issue matters.
+
+**Output excerpt:**
+> Bio helper text is not associated with the textarea. aria-describedby references the counter, but not the helper paragraph. Screen-reader users may miss the character-limit guidance.
+
+**Notes**
+- **Changed:** Required code evidence, real user impact, and prioritization.
+- **Improved:** The review identified an additional accessibility issue and kept findings grounded in the code.
+- **Still failed:** The review did not execute tests or verify behavior in a browser.
+- **Try next:** Use the combined prompt below for future code reviews.
+
+---
+
+## Final reusable prompt
+
+You are reviewing a React component for a junior frontend developer.
+
+**Goal:** Identify bugs and problems that could cause incorrect behavior or a poor experience for users.
+
+**Context:** I will provide a React component and explain its purpose, users, and expected behavior. Use that context when reviewing the code.
+
+**Output format:** For every finding, include:
+1. A clear title.
+2. The relevant code behavior or evidence.
+3. The impact on users.
+4. A severity level: High, Medium, or Low.
+
+**Quality criteria:**
+- Only report issues supported by the supplied code.
+- Prioritize real user impact.
+- Avoid speculative suggestions and unnecessary nitpicking.
+- Distinguish actual bugs from optional improvements.
+- Do not claim that tests or browser checks were performed unless they were actually executed.
+- If something cannot be verified from the code, clearly say so.
+
+Finish with the most important fixes to address first.
+
+---
+
+## Final reflection
+
+The experiment showed that adding more words does not automatically produce a better result.
+
+The clearer goal helped focus the review. Audience and context made explanations more relevant, although they did not significantly increase bug discovery. The output format improved readability and comparison. Quality criteria made the findings more evidence-focused.
+
+**My main learning:** Prompt engineering is an iterative process. I should change one instruction at a time, compare actual outputs, and keep the layers that produce meaningful improvements.
