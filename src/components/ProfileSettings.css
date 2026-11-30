@@ -1,0 +1,233 @@
+.profile-settings {
+  width: min(640px, 100%);
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.profile-settings__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.profile-settings__avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.profile-settings__eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.profile-settings h1 {
+  font-size: 36px;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+
+.profile-settings__lede {
+  color: var(--text);
+  max-width: 42ch;
+}
+
+.profile-settings__form {
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.profile-settings__field {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-settings__field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.profile-settings__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-settings__count {
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.profile-settings__count--over {
+  color: #c2410c;
+}
+
+.profile-settings__field input,
+.profile-settings__field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-settings__field textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.profile-settings__field input::placeholder,
+.profile-settings__field textarea::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.profile-settings__field input:hover,
+.profile-settings__field textarea:hover {
+  border-color: var(--accent-border);
+}
+
+.profile-settings__field input:focus-visible,
+.profile-settings__field textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.profile-settings__field input[aria-invalid='true'],
+.profile-settings__field textarea[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.profile-settings__error {
+  margin: 0;
+  font-size: 14px;
+  color: #dc2626;
+}
+
+.profile-settings__hint {
+  margin: 0;
+  font-size: 14px;
+}
+
+.profile-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.profile-settings__submit,
+.profile-settings__reset {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.profile-settings__submit {
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid transparent;
+}
+
+.profile-settings__submit:hover {
+  filter: brightness(1.05);
+}
+
+.profile-settings__reset {
+  color: var(--text-h);
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+}
+
+.profile-settings__reset:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.profile-settings__submit:focus-visible,
+.profile-settings__reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.profile-settings__submit:disabled,
+.profile-settings__reset:disabled,
+.profile-settings__field input:disabled,
+.profile-settings__field textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.profile-settings__status {
+  margin: 0;
+  min-height: 1.45em;
+  font-size: 14px;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .profile-settings__error {
+    color: #f87171;
+  }
+
+  .profile-settings__count--over {
+    color: #fb923c;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-settings {
+    padding: 28px 16px 48px;
+  }
+
+  .profile-settings__header {
+    flex-direction: column;
+  }
+
+  .profile-settings h1 {
+    font-size: 28px;
+  }
+
+  .profile-settings__form {
+    padding: 20px;
+  }
+
+  .profile-settings__submit,
+  .profile-settings__reset {
+    flex: 1 1 auto;
+  }
+}
