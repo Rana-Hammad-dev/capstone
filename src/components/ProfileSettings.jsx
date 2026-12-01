@@ -1,4 +1,5 @@
-import { useEffect, useId, useState } from 'react'
+
+import { useId, useState } from 'react'
 import { BIO_MAX_LENGTH, validateProfile } from './profileValidation.js'
 import './ProfileSettings.css'
 
@@ -14,9 +15,12 @@ function loadProfile() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return DEFAULT_PROFILE
+
     const parsed = JSON.parse(raw)
+
     return {
-      displayName: typeof parsed.displayName === 'string' ? parsed.displayName : '',
+      displayName:
+        typeof parsed.displayName === 'string' ? parsed.displayName : '',
       email: typeof parsed.email === 'string' ? parsed.email : '',
       bio: typeof parsed.bio === 'string' ? parsed.bio : '',
     }
@@ -27,25 +31,20 @@ function loadProfile() {
 
 function initialsFromName(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean)
+
   if (parts.length === 0) return '?'
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase()
+
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
 }
 
 export default function ProfileSettings() {
   const formId = useId()
-  const [saved, setSaved] = useState(DEFAULT_PROFILE)
-  const [values, setValues] = useState(DEFAULT_PROFILE)
+
+  const [saved, setSaved] = useState(loadProfile)
+  const [values, setValues] = useState(loadProfile)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
-  const [hydrated, setHydrated] = useState(false)
-
-  useEffect(() => {
-    const profile = loadProfile()
-    setSaved(profile)
-    setValues(profile)
-    setHydrated(true)
-  }, [])
 
   const isDirty =
     values.displayName !== saved.displayName ||
@@ -54,13 +53,17 @@ export default function ProfileSettings() {
 
   function handleChange(event) {
     const { name, value } = event.target
+
     setValues((current) => ({ ...current, [name]: value }))
+
     setErrors((current) => {
       if (!current[name]) return current
+
       const next = { ...current }
       delete next[name]
       return next
     })
+
     if (status === 'saved') setStatus('idle')
   }
 
@@ -72,13 +75,16 @@ export default function ProfileSettings() {
 
   function handleSubmit(event) {
     event.preventDefault()
+
     const nextErrors = validateProfile(values)
     setErrors(nextErrors)
 
     if (Object.keys(nextErrors).length > 0) {
       setStatus('error')
+
       const firstField = Object.keys(nextErrors)[0]
       const field = event.currentTarget.elements.namedItem(firstField)
+
       field?.focus()
       return
     }
@@ -90,6 +96,7 @@ export default function ProfileSettings() {
     }
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nextProfile))
+
     setSaved(nextProfile)
     setValues(nextProfile)
     setStatus('saved')
@@ -98,6 +105,7 @@ export default function ProfileSettings() {
   const displayNameId = `${formId}-displayName`
   const emailId = `${formId}-email`
   const bioId = `${formId}-bio`
+
   const displayNameErrorId = `${displayNameId}-error`
   const emailErrorId = `${emailId}-error`
   const bioErrorId = `${bioId}-error`
@@ -109,18 +117,26 @@ export default function ProfileSettings() {
         <div className="profile-settings__avatar" aria-hidden="true">
           {initialsFromName(values.displayName)}
         </div>
+
         <div>
           <p className="profile-settings__eyebrow">Account</p>
+
           <h1 id={`${formId}-title`}>Profile settings</h1>
+
           <p className="profile-settings__lede">
             Update how your name, email, and bio appear across the app.
           </p>
         </div>
       </header>
 
-      <form className="profile-settings__form" onSubmit={handleSubmit} noValidate>
+      <form
+        className="profile-settings__form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <div className="profile-settings__field">
           <label htmlFor={displayNameId}>Display name</label>
+
           <input
             id={displayNameId}
             name="displayName"
@@ -129,12 +145,18 @@ export default function ProfileSettings() {
             value={values.displayName}
             onChange={handleChange}
             aria-invalid={Boolean(errors.displayName)}
-            aria-describedby={errors.displayName ? displayNameErrorId : undefined}
+            aria-describedby={
+              errors.displayName ? displayNameErrorId : undefined
+            }
             placeholder="Ada Lovelace"
-            disabled={!hydrated}
           />
+
           {errors.displayName ? (
-            <p id={displayNameErrorId} className="profile-settings__error" role="alert">
+            <p
+              id={displayNameErrorId}
+              className="profile-settings__error"
+              role="alert"
+            >
               {errors.displayName}
             </p>
           ) : null}
@@ -142,6 +164,7 @@ export default function ProfileSettings() {
 
         <div className="profile-settings__field">
           <label htmlFor={emailId}>Email</label>
+
           <input
             id={emailId}
             name="email"
@@ -153,10 +176,14 @@ export default function ProfileSettings() {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? emailErrorId : undefined}
             placeholder="ada@example.com"
-            disabled={!hydrated}
           />
+
           {errors.email ? (
-            <p id={emailErrorId} className="profile-settings__error" role="alert">
+            <p
+              id={emailErrorId}
+              className="profile-settings__error"
+              role="alert"
+            >
               {errors.email}
             </p>
           ) : null}
@@ -165,6 +192,7 @@ export default function ProfileSettings() {
         <div className="profile-settings__field">
           <div className="profile-settings__label-row">
             <label htmlFor={bioId}>Bio</label>
+
             <span
               id={bioHelpId}
               className={
@@ -176,6 +204,7 @@ export default function ProfileSettings() {
               {values.bio.length}/{BIO_MAX_LENGTH}
             </span>
           </div>
+
           <textarea
             id={bioId}
             name="bio"
@@ -185,30 +214,42 @@ export default function ProfileSettings() {
             aria-invalid={Boolean(errors.bio)}
             aria-describedby={`${bioHelpId}${errors.bio ? ` ${bioErrorId}` : ''}`}
             placeholder="A short introduction about yourself"
-            disabled={!hydrated}
           />
+
           {errors.bio ? (
-            <p id={bioErrorId} className="profile-settings__error" role="alert">
+            <p
+              id={bioErrorId}
+              className="profile-settings__error"
+              role="alert"
+            >
               {errors.bio}
             </p>
           ) : (
-            <p className="profile-settings__hint">Optional. Keep it under 200 characters.</p>
+            <p className="profile-settings__hint">
+              Optional. Keep it under 200 characters.
+            </p>
           )}
         </div>
 
         <div className="profile-settings__actions">
-          <button type="submit" className="profile-settings__submit" disabled={!hydrated}>
+          <button type="submit" className="profile-settings__submit">
             Save changes
           </button>
+
           <button
             type="button"
             className="profile-settings__reset"
             onClick={handleReset}
-            disabled={!hydrated || !isDirty}
+            disabled={!isDirty}
           >
             Discard
           </button>
-          <p className="profile-settings__status" role="status" aria-live="polite">
+
+          <p
+            className="profile-settings__status"
+            role="status"
+            aria-live="polite"
+          >
             {status === 'saved' ? 'Profile saved.' : ''}
           </p>
         </div>
