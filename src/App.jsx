@@ -4,6 +4,7 @@ import Layout from './components/Layout.jsx'
 import ProfileSettings from './components/ProfileSettings.jsx'
 import Home from './pages/Home.jsx'
 import HealthCheck from './pages/HealthCheck.jsx'
+import MotionLab from './pages/MotionLab.jsx'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/profile" element={<ProfileSettings />} />
           <Route path="/health" element={<HealthCheck />} />
+          <Route path="/motion-lab" element={<MotionLab />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

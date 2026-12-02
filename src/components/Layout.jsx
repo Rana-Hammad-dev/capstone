@@ -5,6 +5,7 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/profile', label: 'Profile Settings' },
   { to: '/health', label: 'Health Check' },
+  { to: '/motion-lab', label: 'Motion Lab' },
 ]
 
 export default function Layout() {
