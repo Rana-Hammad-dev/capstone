@@ -1,0 +1,99 @@
+# Portfolio Content & Case Studies
+
+## Voice Card
+
+**Direct, honest, practical, clear, humble, specific.**
+
+Writing rules:
+- Use simple, natural language.
+- Avoid buzzwords and exaggerated claims.
+- Focus on real implementation decisions and learning.
+- Never claim skills or results I cannot demonstrate.
+- Keep explanations concise and practical.
+
+---
+
+# Case Study 1: AI-Assisted Profile Settings
+
+### The Problem
+
+I wanted to understand how AI can help in software development. Instead of just asking AI to generate code, I wanted to see how the quality of its output changes when I provide different levels of instructions.
+
+### What I Did
+
+I built the same Profile Settings feature twice.
+
+In the first round, I used a simple prompt asking AI to create a profile form with display name, email, and bio fields.
+
+In the second round, I used Cursor's Plan Mode and a detailed prompt with specific requirements. I focused particularly on form validation, including required fields, email validation, and bio character limits.
+
+I reviewed the generated code and ran tests to check the validation behavior instead of relying only on AI's explanations.
+
+### What Came of It
+
+I learned that providing AI with more context and specific requirements gives me greater control over the implementation. Even a small feature can produce a better-directed result when the instructions are clear.
+
+The experience also taught me that AI-generated code and test reports should be reviewed rather than blindly trusted.
+
+---
+
+# Case Study 2: ShopNest — Online Store
+
+### The Problem
+
+The goal was to build an online store for my teacher. I wanted to create a complete working application rather than just a static frontend.
+
+### What I Did
+
+I developed ShopNest independently using React and Supabase.
+
+I implemented the main store functionality, including:
+
+- Product listing and category filtering.
+- Supabase authentication.
+- Protected admin dashboard.
+- Product management (add, edit, and delete).
+- Order management.
+
+I also handled the database operations and connected the application's features with Supabase.
+
+### What Came of It
+
+I completed the online store for its intended purpose. The biggest learning experience was working with database operations and understanding how different application features interact with stored data.
+
+Building ShopNest independently also gave me practical experience in taking a project from development to a working application.
+
+---
+
+# About Me
+
+I'm a Computer Science student and software developer interested in building practical web applications.
+
+I primarily work with React and the MERN stack. I enjoy turning ideas into working products, exploring backend development, and understanding how applications manage data.
+
+My focus is on improving through hands-on development, solving real problems, and learning the engineering concepts behind the code.
+
+# Contact
+
+### Let's Connect
+
+I'm open to software development opportunities, internships, and conversations about interesting projects.
+
+If you're looking for a junior developer who enjoys learning and building practical applications, feel free to connect with me.
+
+- **GitHub:** https://github.com/Rana-Hammad-dev
+- **LinkedIn:** https://linkedin.com/in/rana-hammad-ali
+
+---
+
+# Before & After: My Writing Voice
+
+### Generic AI Version
+
+"I'm a passionate and results-driven developer who leverages cutting-edge technologies to create innovative, scalable, and impactful digital solutions."
+
+### My Edited Version
+
+"I'm a computer science student who enjoys building practical web applications, learning new engineering concepts, and solving problems through code."
+
+**Why I prefer my version:** It is simple, honest, and describes what I actually do without making exaggerated claims.

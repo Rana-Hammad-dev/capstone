@@ -1,0 +1,143 @@
+
+.lifecycle-button {
+    --button-bg: #6d5dfc;
+    --button-shadow: rgba(109, 93, 252, 0.25);
+  
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 190px;
+    min-height: 52px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: var(--button-bg);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 5px 14px var(--button-shadow);
+  
+    transition:
+      background-color 220ms ease,
+      box-shadow 220ms ease,
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 180ms ease;
+  }
+  
+  .lifecycle-button:hover:not(:disabled),
+  .lifecycle-button.is-hovered:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px var(--button-shadow);
+  }
+  
+  .lifecycle-button:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  
+  .lifecycle-button:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 4px;
+  }
+  
+  .lifecycle-button:disabled {
+    cursor: wait;
+    opacity: 0.85;
+  }
+  
+  .lifecycle-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    font-size: 17px;
+    transition:
+      transform 220ms ease,
+      opacity 180ms ease;
+  }
+  
+  .lifecycle-button__label {
+    white-space: nowrap;
+    transition:
+      opacity 180ms ease,
+      transform 220ms ease;
+  }
+  
+  /* Loading */
+  .lifecycle-button.loading {
+    --button-bg: #5145cd;
+    --button-shadow: rgba(81, 69, 205, 0.2);
+  }
+  
+  .lifecycle-spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: lifecycle-spin 700ms linear infinite;
+  }
+  
+  @keyframes lifecycle-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* Success */
+  .lifecycle-button.success {
+    --button-bg: #059669;
+    --button-shadow: rgba(5, 150, 105, 0.2);
+    animation: lifecycle-success 350ms ease both;
+  }
+  
+  .lifecycle-button.success .lifecycle-button__icon {
+    animation: lifecycle-check 400ms ease both;
+  }
+  
+  @keyframes lifecycle-success {
+    0% { transform: scale(0.96); }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  
+  @keyframes lifecycle-check {
+    from {
+      opacity: 0;
+      transform: scale(0.4) rotate(-35deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+  
+  /* Error */
+  .lifecycle-button.error {
+    --button-bg: #dc2626;
+    --button-shadow: rgba(220, 38, 38, 0.2);
+    animation: lifecycle-shake 380ms ease both;
+  }
+  
+  @keyframes lifecycle-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+  
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .lifecycle-button,
+    .lifecycle-button *,
+    .lifecycle-button::before,
+    .lifecycle-button::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  
